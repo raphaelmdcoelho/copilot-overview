@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'DM Sans', sans-serif;
+  background: #0f1117;
+  color: #f5f7ff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.7) rgba(255, 255, 255, 0.06);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.7);
+  border-radius: 999px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.15), transparent 22%),
+    radial-gradient(circle at 85% 10%, rgba(45, 212, 191, 0.08), transparent 15%),
+    #0f1117;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+@layer base {
+  body {
+    @apply text-slate-100 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 outline-none transition duration-200 ease-out placeholder:text-slate-500 focus:border-accent/60 focus:bg-white/10 focus:ring-2 focus:ring-accent/20;
+  }
+
+  button {
+    @apply transition duration-200 ease-swift;
+  }
+}
+
+@layer utilities {
+  .panel-border {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .surface-blur {
+    backdrop-filter: blur(18px);
+  }
+}
